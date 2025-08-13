@@ -1,0 +1,59 @@
+:root { --hud: rgba(0,0,0,.55); --accent:#ff3434; }
+
+html,body { margin:0; height:100%; background:#000; overflow:hidden; }
+canvas { display:block; background:#000; }
+
+/* Header */
+.topbar{
+  position:fixed; top:8px; left:0; right:0;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  z-index:3; pointer-events:none;
+}
+.brand{
+  pointer-events:none;
+  font: 800 clamp(24px, 4.5vw, 44px)/1.1 "SF Pro Display", system-ui, Segoe UI, Roboto, Arial;
+  letter-spacing:.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,.12);
+  background: linear-gradient(90deg,#f6d365,#fda085 25%,#fff0b3 50%,#fda085 75%,#f6d365);
+  background-clip: text; -webkit-background-clip: text;
+  text-shadow: 0 2px 8px rgba(0,0,0,.6), 0 0 25px rgba(255,180,80,.35);
+  background-size:200% 100%; animation:shine 6s linear infinite;
+}
+@keyframes shine{ 0%{background-position:0 0} 100%{background-position:200% 0} }
+
+.controlRow{
+  display:flex; gap:10px; pointer-events:auto;
+}
+.btn{
+  padding:8px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.22);
+  font:700 12px/1 system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  letter-spacing:.08em; text-transform:uppercase; color:#fff;
+  background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,.04));
+  box-shadow: 0 4px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter: blur(6px); cursor:pointer;
+}
+.btn:hover{ box-shadow: 0 6px 22px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.2); }
+.btn:active{ transform: translateY(1px); }
+
+/* HUD */
+.hud, .timer, .itemTimer {
+  position:fixed; padding:6px 12px; color:#fff;
+  font:600 16px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background:var(--hud); border-radius:10px; backdrop-filter: blur(3px); z-index:2;
+}
+.hud { left:12px; top:12px; }
+.timer { right:12px; top:12px; }
+.itemTimer { right:12px; top:52px; }
+
+.centerText {
+  position:fixed; inset:0; display:grid; place-items:center; z-index:2;
+  font:800 clamp(28px, 6vw, 72px)/1.05 system-ui, Arial;
+  color:#fff; pointer-events:none; text-align:center; letter-spacing:.06em;
+  text-shadow:0 0 15px #000, 0 0 25px var(--accent);
+  transform:scale(0.8); opacity:0;
+  transition:opacity 0.5s ease, transform 0.5s ease;
+}
+.centerText.visible { opacity:1; transform:scale(1); }
+
+

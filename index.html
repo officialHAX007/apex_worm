@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apex Worm</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <!-- Header (brand + controls) -->
+  <div class="topbar">
+    <div class="brand">Apex Worm</div>
+    <div class="controlRow">
+      <button class="btn" id="btnStop"   aria-label="Stop game">STOP</button>
+      <button class="btn" id="btnResume" aria-label="Resume game">RESUME</button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div class="hud" id="hud">Lives: 3 • Enemies: 1/5</div>
+  <div class="timer" id="timer">Next enemy: 15s</div>
+  <div class="itemTimer" id="itemTimer">Next life item: 20s</div>
+  <div class="centerText" id="banner"></div>
+
+  <script src="game.js" defer></script>
+</body>
+</html>
